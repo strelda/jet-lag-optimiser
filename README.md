@@ -41,6 +41,20 @@ Just describe the trip:
 > at 09:00. I have an important meeting on Monday at 10:00. I normally wake at 7:30 without an alarm and
 > go to bed at 23:30. Make me a plan.
 
+You can add any constraint in your own words, and the plan is built around it. Some ideas:
+
+- **Fixed times** before or after the flight: work, children, a late call, a dinner, training, prayer, driving
+- **Caffeine**: how many coffees, how late, how sensitive you are
+- **Melatonin**: whether you want to use it, or what you already take
+- **Sleep**: whether you can sleep on planes, how badly a short night hits you
+- **Effort**: how strict you are willing to be, and whether you own a light box
+- **Health**: anything that affects sleep, light or melatonin use
+- **Length of stay**: for a few days, it may be better not to shift at all
+- **Anything else**: "no daylight at work", "shared bedroom", "I won't get up before 6"
+
+Forgot something? Claude should ask about missing details before it plans. Say "just assume" to skip the
+questions.
+
 The images above come from [an example plan for this trip](docs/example-prague-dhaka.html). To try it, download
 the file and open it in a browser.
 

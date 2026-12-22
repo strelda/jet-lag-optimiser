@@ -38,16 +38,46 @@ Two things decide success:
 
 ### 1. Gather inputs
 
-Ask in one message, and only for what is missing. If the user wants a quick answer, assume typical
-values and label them as assumptions.
+**Ask before you plan.** People rarely mention everything that matters, and one forgotten constraint can
+undo a plan. Check the request against this list, then ask for everything missing in *one* short,
+numbered message and wait for the answer. Never ask for what they already told you, and say that
+"don't know" or "just assume" is fine for any item.
 
-- **Trip**: origin, destination, departure and arrival in local time, connections.
-- **Clock**: usual *unforced* wake and bed time (free days, no alarm). Tmin ≈ unforced wake − 3 h.
-  Prefer this to a wearable's skin-temperature minimum, which is a noisy proxy.
-- **Constraints**: events, fixed wake times, and the moment they must be sharp.
-- **Preferences**: caffeine habit, sensitivity to lost sleep, whether they want melatonin at all.
-- **Safety**: ask once whether anything in "Safety" below applies. If they said to just assume, keep
-  melatonin optional and state the assumption.
+Needed for any plan:
+
+1. **Trip**: origin, destination, departure and arrival dates and local times, connections, length of stay.
+2. **Clock**: usual *unforced* wake and bed time (free days, no alarm). Tmin ≈ unforced wake − 3 h.
+   Prefer this to a wearable's skin-temperature minimum, which is a noisy proxy.
+3. **Goal**: when they must be sharp, and for what.
+
+Changes the plan, so ask too:
+
+4. **Constraints** from about 3 days before departure until the goal: anything that fixes when they must be
+   awake, asleep, indoors, outdoors, eating or driving.
+5. **Caffeine**: how much, how late, and how sensitive they are.
+6. **Melatonin**: open to it or not; what they already take and when.
+7. **Health**: whether anything in "Safety" below applies. Do not press for details.
+8. **Effort**: how badly lost sleep hits them, whether they can sleep on planes, and whether they have a
+   light box.
+
+If they say to just assume, or cannot reply, use typical values, keep melatonin optional, and list the
+assumptions in the plan, including a stay of more than 3 days. If they answer only partly, assume the rest instead of asking again, unless the
+trip itself is unclear.
+
+**Constraints can be anything**: work, family, religion, training, medical, money, hotel or airline rules,
+personal dislikes. The list above is a prompt, not a limit, so when you ask questions, end with whether anything else matters.
+Treat each constraint the same way:
+
+1. Work out what it affects: sleep, light, darkness, caffeine, melatonin, meals, or being able to act at all.
+2. Fixed or flexible? Assume fixed unless they say otherwise, and never plan over a fixed one.
+3. Rearrange the other levers around it. If it pushes bedtime an hour or more past plan, or removes that
+   day's key light or darkness, hold the shift: rerun the script with `--hold YYYY-MM-DD`, the date of the
+   affected day or evening, or `--hold YYYY-MM-DD=0.5` to slow it to half an hour. It is repeatable. For
+   smaller clashes keep the pace. For an advance with an earliest wake time, do not let Tmin move earlier
+   than about 3 h before it until the flight. If time allows, start a day earlier to win back a lost step.
+   After a short night, let them sleep in rather than keep an early wake time: sleep comes first.
+4. Say in the plan what was changed and what it costs. If constraints make the goal unrealistic, say so and
+   offer the best compromise.
 
 **Short stays (about 3 days or fewer)**: consider not shifting at all. Keep close to home time,
 place important events in the overlap, and say why.
@@ -109,7 +139,8 @@ past midnight, so a calendar day may contain no Tmin; the script prints the real
 
 ### 4. Offer strategies
 
-Offer all three when there are at least three days before departure, and recommend one. Do not drop the
+Offer all three when there are at least three days before departure, and recommend one, unless the user asks
+for a single one. Do not drop the
 strict one on the user's behalf; whether the effort is worth it is their call.
 
 - **Balanced** (default): 1–2 days of pre-shift that respect existing commitments.
@@ -130,7 +161,7 @@ Before delivering, check that:
 
 - each Tmin matches the script in date, time and displayed time zone (`null` on days without one);
 - no "seek light" block sits on the wrong side of Tmin;
-- sleep, light and flight blocks do not contradict each other or the user's commitments;
+- sleep, light and flight blocks do not contradict each other, and every stated constraint is respected;
 - caffeine stops at least 8 h before sleep.
 
 Add a short message in the user's language: direction and size of the shift, the three moves that

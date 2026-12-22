@@ -6,7 +6,7 @@ except that it holds for the cycle in which the traveller departs.
 Real clocks vary; treat the output as a planning estimate.
 """
 import argparse
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
@@ -18,6 +18,17 @@ def hhmm(hours):
 def clock(text):
     t = datetime.strptime(text, "%H:%M")
     return t.hour + t.minute / 60
+
+
+def held_day(text):
+    day, _, hours = text.partition("=")
+    try:
+        step = float(hours or 0)
+        if not 0 <= step < 24:
+            raise ValueError
+        return date.fromisoformat(day), step
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not YYYY-MM-DD or YYYY-MM-DD=HOURS")
 
 
 def zone(name):
@@ -33,7 +44,7 @@ def offset(dt):
     return dt.utcoffset().total_seconds() / 3600
 
 
-def plan(origin, dest, depart, arrive, wake, pre_days=2, rate=None, direction="auto"):
+def plan(origin, dest, depart, arrive, wake, pre_days=2, rate=None, direction="auto", hold=None):
     dep, arr = depart.replace(tzinfo=origin), arrive.replace(tzinfo=dest)
     duration = (arr.astimezone(timezone.utc) - dep.astimezone(timezone.utc)).total_seconds() / 3600
     if duration <= 0:
@@ -62,7 +73,12 @@ def plan(origin, dest, depart, arrive, wake, pre_days=2, rate=None, direction="a
         if done >= total and t >= land:
             break
         following = t + timedelta(days=1)
-        step = 0 if t < leave <= following else min(rate, total - done)
+        local = t.astimezone(origin if t < leave else dest)
+        noon = local.replace(hour=12, minute=0, second=0)
+        if noon <= local:
+            noon += timedelta(days=1)
+        pace = 0 if t < leave <= following else min(rate, (hold or {}).get(noon.date(), rate))
+        step = min(pace, total - done)
         done += step
         t = following + timedelta(hours=sign * step)
     return dict(east=east, direction=direction, total=total, rate=rate, duration=duration,
@@ -79,11 +95,13 @@ def main():
     p.add_argument("--pre-days", type=int, default=2, help="days of shifting before departure")
     p.add_argument("--rate", type=float, help="hours per day (default 1 advance, 1.5 delay)")
     p.add_argument("--direction", choices=["auto", "advance", "delay"], default="auto")
+    p.add_argument("--hold", type=held_day, action="append", default=[], metavar="DATE[=HOURS]",
+                   help="no shift, or at most HOURS, from this local day and evening; repeatable")
     a = p.parse_args()
     if a.pre_days < 0 or (a.rate is not None and a.rate <= 0):
         p.error("--pre-days must be >= 0 and --rate > 0")
     try:
-        r = plan(a.origin, a.dest, a.depart, a.arrive, a.wake, a.pre_days, a.rate, a.direction)
+        r = plan(a.origin, a.dest, a.depart, a.arrive, a.wake, a.pre_days, a.rate, a.direction, dict(a.hold))
     except ValueError as e:
         p.error(str(e))
     print(f"Destination is {r['east']:g} h ahead (mod 24) on these dates")
