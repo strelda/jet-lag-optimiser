@@ -1,5 +1,5 @@
 ---
-name: jet-lag-planner
+name: jet-lag-optimiser
 description: >
   Build personalised, science-grounded jet-lag and circadian-adjustment plans for travel across
   time zones, shift work, or deliberate sleep-schedule changes. Use this whenever the user mentions
@@ -12,7 +12,7 @@ description: >
 license: MIT
 ---
 
-# Jet-Lag Planner
+# Jet-Lag Optimiser
 
 Travel misaligns the internal clock with the destination's day. You fix it by **shifting the clock**
 with **light** (the dominant lever), **melatonin** and **sleep timing**. Every timing decision hinges

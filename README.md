@@ -1,4 +1,4 @@
-# Jet-Lag Planner
+# Jet-Lag Optimiser
 
 Based on your constraints, plan the best possible sleep schedule and basic routine, grounded in the
 scientific literature.
@@ -21,17 +21,17 @@ clock the *wrong* way. The skill works out which side of your body-temperature m
 
 **Claude app or claude.ai**: open [the plugins page](https://claude.ai/customize/plugins), choose
 **Add > Add marketplace**, enter `strelda/jet-lag-optimiser`, then add the plugin. Or download
-`jet-lag-planner.skill` from the [latest release](https://github.com/strelda/jet-lag-optimiser/releases/latest)
+`jet-lag-optimiser.skill` from the [latest release](https://github.com/strelda/jet-lag-optimiser/releases/latest)
 and upload it where you manage your skills.
 
 **Claude Code**:
 
 ```
 /plugin marketplace add strelda/jet-lag-optimiser
-/plugin install jet-lag-planner@jet-lag-planner
+/plugin install jet-lag-optimiser@jet-lag-optimiser
 ```
 
-Or copy `skills/jet-lag-planner` into `~/.claude/skills/`.
+Or copy `skills/jet-lag-optimiser` into `~/.claude/skills/`.
 
 ## Use
 
@@ -62,7 +62,7 @@ the file and open it in a browser.
 
 Educational estimates, not medical advice. Body clocks vary a lot between people. Ask a clinician or
 pharmacist about melatonin and about timing prescription medicines across time zones. Sources are in
-[`circadian-science.md`](skills/jet-lag-planner/references/circadian-science.md).
+[`circadian-science.md`](skills/jet-lag-optimiser/references/circadian-science.md).
 
 ## License
 

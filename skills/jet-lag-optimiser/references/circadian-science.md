@@ -1,4 +1,4 @@
-# Circadian science reference (for jet-lag-planner)
+# Circadian science reference (for jet-lag-optimiser)
 
 Depth behind the workflow in SKILL.md. Numbers are working estimates from the literature; individual
 variation is large. Primary source: Eastman & Burgess, "How To Travel the World Without Jet Lag,"

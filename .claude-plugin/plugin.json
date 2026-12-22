@@ -1,6 +1,6 @@
 {
-  "name": "jet-lag-planner",
-  "version": "1.0.2",
+  "name": "jet-lag-optimiser",
+  "version": "1.1.0",
   "description": "Personalised, science-grounded jet-lag plans: when to seek light, avoid light, sleep, and use melatonin and caffeine.",
   "author": { "name": "strelda" },
   "homepage": "https://github.com/strelda/jet-lag-optimiser",
