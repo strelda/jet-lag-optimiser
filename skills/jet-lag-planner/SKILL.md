@@ -57,8 +57,8 @@ place important events in the overlap, and say why.
 Run the script if you can execute code; it handles daylight saving and date changes:
 
 ```bash
-python3 scripts/phase_calc.py --from America/New_York --to Europe/Paris \
-  --depart 2027-04-13T19:00 --arrive 2027-04-14T08:30 --wake 07:30 --pre-days 2
+python3 scripts/phase_calc.py --from Europe/Prague --to Asia/Dhaka \
+  --depart 2027-02-05T15:00 --arrive 2027-02-06T09:00 --wake 07:30 --pre-days 2
 ```
 
 For connections, enter the first departure and final arrival, then place each leg and layover on the
@@ -109,20 +109,22 @@ past midnight, so a calendar day may contain no Tmin; the script prints the real
 
 ### 4. Offer strategies
 
-Give two or three when there is a real trade-off, and recommend one:
+Offer all three when there are at least three days before departure, and recommend one. Do not drop the
+strict one on the user's behalf; whether the effort is worth it is their call.
 
 - **Balanced** (default): 1–2 days of pre-shift that respect existing commitments.
 - **Maximum**: more pre-shift *days*, at the same safe daily rate. Best alignment, highest social cost.
 - **Minimal**: no pre-shift; plane sleep plus correctly timed light after landing.
 
-One strategy is enough when departure is imminent or the shift is under about 3 h.
+With less time, drop those that no longer fit. One is enough when the shift is under about 3 h.
 
 ### 5. Deliver the plan
 
 Default to HTML. Copy `assets/plan-template.html`, replace only the `PLAN` object, and deliver it the
 way the environment supports: an artifact, an output file, or a file in the working folder. The
-schema is documented above the object. For a plan in another language, translate the fixed labels too. Replace *all* of the example trip; nothing about New York,
-Paris or the talk should survive. If files are not possible or the user wants text, give one table per day.
+schema is documented above the object. For a plan in another language, translate the fixed
+labels too. Replace *all* of the example trip: nothing about its cities, dates or meeting should survive
+unless it is the user's own. If files are not possible or the user wants text, give one table per day.
 
 Before delivering, check that:
 

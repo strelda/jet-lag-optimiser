@@ -25,7 +25,7 @@ def zone(name):
         return ZoneInfo(name)
     except (ZoneInfoNotFoundError, ValueError):
         raise argparse.ArgumentTypeError(
-            f"unknown zone {name!r}; use an IANA name such as Europe/Paris "
+            f"unknown zone {name!r}; use an IANA name such as Europe/Prague "
             "(if every name fails, the system lacks tzdata)")
 
 

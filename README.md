@@ -11,7 +11,7 @@ Most advice says "get morning sun when you land". After a long eastward flight t
 clock the *wrong* way. The skill works out which side of your body-temperature minimum you are on.
 
 <p>
-  <img src="docs/images/overview.png" width="49%" alt="Example plan for Prague to Dhaka: when to seek and avoid light, and two strategies to choose from">
+  <img src="docs/images/overview.png" width="49%" alt="Example plan for Prague to Dhaka: when to seek and avoid light, and three strategies to choose from">
   <img src="docs/images/days.png" width="49%" alt="Two days of the plan, with bars for sleep, light and darkness and a timed list of what to do">
 </p>
 
@@ -19,9 +19,10 @@ clock the *wrong* way. The skill works out which side of your body-temperature m
 
 ## Install
 
-**Claude app or claude.ai**: download `jet-lag-planner.skill` from the
-[latest release](https://github.com/strelda/jet-lag-optimiser/releases/latest) and upload it where you
-manage your skills in Claude's settings. If the file type is refused, rename it to `.zip`.
+**Claude app or claude.ai**: open [the plugins page](https://claude.ai/customize/plugins), choose
+**Add > Add marketplace**, enter `strelda/jet-lag-optimiser`, then add the plugin. Or download
+`jet-lag-planner.skill` from the [latest release](https://github.com/strelda/jet-lag-optimiser/releases/latest)
+and upload it where you manage your skills.
 
 **Claude Code**:
 
@@ -40,7 +41,7 @@ Just describe the trip:
 > at 09:00. I have an important meeting on Monday at 10:00. I normally wake at 7:30 without an alarm and
 > go to bed at 23:30. Make me a plan.
 
-The images above come from [the plan this produced](docs/example-prague-dhaka.html). To try it, download
+The images above come from [an example plan for this trip](docs/example-prague-dhaka.html). To try it, download
 the file and open it in a browser.
 
 ## Limits

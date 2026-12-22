@@ -20,7 +20,7 @@
   .prc-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin-top:6px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}.prc-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
   h3.sec{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:22px;margin:38px 0 4px}.sec-note{color:var(--muted);font-size:13px;margin:0 0 16px}
   .assume{background:var(--night2);border:1px dashed var(--hair);border-radius:12px;padding:13px 15px;font-size:13px;color:var(--muted)}.assume b{color:var(--ink)}
-  .opts{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:640px){.opts{grid-template-columns:1fr 1fr 1fr}}
+  .opts{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:640px){.opts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
   .opt{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:15px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
   .opt:hover{transform:translateY(-2px)}.opt:focus-visible{outline:2px solid var(--check);outline-offset:2px}
   .opt.active{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun) inset,0 10px 30px -18px var(--sun)}
@@ -104,7 +104,8 @@
                         an end below the start wraps past midnight ON THE SAME STRIP, so
                         [sleep,23,7] draws 00-07 and 23-24
        marks            [hour, emoji] shown above the strip
-       (long flight: give it its own "On board" day on the destination clock if that is clearer)
+       (overnight flight: split its sleep over the two days, each on its own clock; or
+        give it its own "On board" day on the destination clock if that is clearer)
        agenda           [time, emoji, style, text], style "" | "key" | "warn"            */
 const PLAN = {
   title: "Pull your clock <em>earlier</em> before Dhaka.",
@@ -112,8 +113,8 @@ const PLAN = {
   direction: "advance",
   summary: "Leave Friday 5 February at 15:00, land Saturday 6 February at 09:00, <b>meeting on Monday 8 February at 10:00</b>. Your clock needs to move 5 h earlier, at about 1 h a day. Two early nights at home and sleep on the Istanbul–Dhaka flight do most of the work.",
   tminText: "about 04:30 at home, which is 09:30 in Dhaka before any shifting",
-  assumptions: "Unforced sleep 23:30–07:30, so Tmin ≈ 04:30. Wednesday and Thursday mornings and evenings are free to shift. One or two coffees a day. Nothing that rules out melatonin, which is optional throughout. <b>Istanbul times are guesses</b>: land about 19:40, leave about 22:30 (Istanbul time). If yours differ, keep the rule: sleep on the second flight. You stay in Dhaka longer than about 3 days; for a shorter stay, a partial shift may be enough.",
-  expectation: "With the balanced plan, about 4 of the 5 hours are done by Monday: you should be alert at 10:00, but may fade earlier than usual in the evening. Plane sleep will probably be short, so expect a tired Saturday. Full adjustment around Tuesday. Real clocks vary by an hour or more.",
+  assumptions: "Unforced sleep 23:30–07:30, so Tmin ≈ 04:30. Mornings and evenings before departure are free to shift, from Wednesday (Balanced) or Tuesday (Maximum). One or two coffees a day. Nothing that rules out melatonin, which is optional throughout. <b>Istanbul times are guesses</b>: land about 19:40, leave about 22:30 (Istanbul time). If yours differ, keep the rule: sleep on the second flight. You stay in Dhaka longer than about 3 days; for a shorter stay, a partial shift may be enough.",
+  expectation: "With the balanced plan, about 4 of the 5 hours are done by Monday: you should be alert at 10:00, but may fade earlier than usual in the evening. The maximum plan can finish the shift by Monday; the minimal one leaves you about 3 h short. Plane sleep will probably be short, so expect a tired Saturday. Full adjustment around Tuesday. Real clocks vary by an hour or more.",
   footer: "Educational estimate, not medical advice. Skip melatonin unless a clinician agrees if you are pregnant or breastfeeding, have epilepsy or an autoimmune disease, or take anticoagulants, sedatives or other interacting medicines; it is prescription-only in some countries. Ask a clinician first about bright light if you have bipolar disorder, eye disease or take photosensitising medicines, and about the timing of any prescription medicine. Do not drive after a short night. Main source: Eastman &amp; Burgess, <i>Sleep Med Clin</i> 2009;4(2):241–255.",
   strategies: [
     { tag: "Recommended", name: "Balanced", blurb: "Two earlier nights at home, then sleep on the second flight. You land already past your sleepiest point.",
@@ -143,6 +144,31 @@ const PLAN = {
           segs: [["sleep",0,6.75],["light",7,8.5],["avoid",21,23],["sleep",23,24]],
           marks: [[7.75,"☀️"],[10,"✅"]],
           agenda: [["06:45","⏰","key","Wake."],["07:00","☀️","key","<b>Daylight</b> until about 08:30."],["08:30","☕","","Coffee and breakfast."],["10:00","✅","key","Meeting, 4½ h past your sleepiest point."],["23:00","😴","","Bed; earlier is fine if you are sleepy."]] }
+      ] },
+    { tag: "Best alignment", name: "Maximum", blurb: "Three strict days at home with very early evenings. Fully shifted by the meeting, if all goes well.",
+      meta: [["Pre-shift", "3 days"], ["Effort", "high"], ["Monday Tmin", "04:30"]],
+      days: [
+        { date: "Tue 2 Feb", title: "Start: one hour earlier tonight", tz: "Prague", kind: "", tmin: 4.5,
+          segs: [["sleep",0,7.5],["light",7.5,9],["avoid",20.5,22.5],["sleep",22.5,24]], marks: [[8,"☀️"],[14,"☕"],[18.5,"💊"]],
+          agenda: [["07:30","☀️","key","<b>Wake, then go outside</b> for 30–60 min."],["14:00","☕","","Last coffee."],["18:30","💊","","Optional melatonin 0.5 mg. Do not nap or drive after it."],["20:30","🌑","","Dim the lights and screens."],["22:30","😴","key","Bed."]] },
+        { date: "Wed 3 Feb", title: "Two hours earlier", tz: "Prague", kind: "", tmin: 3.5,
+          segs: [["sleep",0,6.5],["light",6.5,8.5],["avoid",19.5,21.5],["sleep",21.5,24]], marks: [[7.25,"☀️"],[13,"☕"],[17.5,"💊"]],
+          agenda: [["06:30","☀️","key","Wake, <b>light box</b> or bright indoor light; outside after sunrise, around 07:30."],["13:00","☕","","Last coffee."],["17:30","💊","","Optional melatonin 0.5 mg. No driving after it."],["19:30","🌑","","Dim lights."],["21:30","😴","key","Bed."]] },
+        { date: "Thu 4 Feb", title: "Three hours earlier", tz: "Prague", kind: "", tmin: 2.5,
+          segs: [["sleep",0,5.5],["light",5.5,8.5],["avoid",18.5,20.5],["sleep",20.5,24]], marks: [[6.5,"☀️"],[12,"☕"],[16.5,"💊"]],
+          agenda: [["05:30","☀️","key","Wake, <b>light box</b> until sunrise."],["12:00","☕","","Last coffee."],["16:30","💊","","Optional melatonin 0.5 mg. No driving after it."],["18:30","🌑","","Dim lights. Have your bag packed by now."],["20:30","😴","key","Bed."]] },
+        { date: "Fri 5 Feb", title: "Fly; asleep as soon as you board the second flight", tz: "Prague", kind: "travel", tmin: 1.5,
+          segs: [["sleep",0,4.5],["light",4.75,8],["avoid",18.5,20.75],["sleep",20.75,24]], marks: [[6,"☀️"],[11.5,"☕"],[15,"✈️"],[18,"🍽️"],[20.5,"✈️"]],
+          agenda: [["04:30","☀️","key","Wake, <b>light box</b>, then daylight from about 07:30."],["11:30","☕","","Last coffee."],["15:00","✈️","","Depart Prague. Stay awake on this flight. No alcohol."],["18:00","🍽️","","Light dinner in Istanbul (20:00 there), then somewhere dim."],["20:30","✈️","","Second flight, estimated. Set your watch to Dhaka: 01:30."],["20:45","😴","key","<b>Mask and earplugs, sleep.</b> Skip the meal service."]] },
+        { date: "Sat 6 Feb", title: "Land; daylight straight away", tz: "Dhaka", kind: "travel", tmin: 6.5,
+          segs: [["sleep",1.75,7.5],["light",7.75,11],["avoid",20,22],["sleep",22,24]], marks: [[9,"✈️"],[10.25,"☀️"],[13,"☕"],[14,"💤"],[20.5,"💊"]],
+          agenda: [["07:45","☀️","","Shade up, breakfast."],["09:00","✈️","key","Land, then <b>daylight</b> until about 11:00. Do not drive."],["13:00","☕","","Last coffee."],["14:00","💤","","Nap of up to 30 min if needed."],["20:30","💊","","Optional melatonin 0.5 mg; dim lights."],["22:00","😴","key","Bed."]] },
+        { date: "Sun 7 Feb", title: "Finish the shift", tz: "Dhaka", kind: "", tmin: 5.5,
+          segs: [["sleep",0,6.5],["light",6.75,9.5],["avoid",19.5,21.5],["sleep",21.5,24]], marks: [[8,"☀️"],[12.5,"☕"],[19.5,"💊"]],
+          agenda: [["06:30","☀️","key","Wake, then <b>breakfast and a walk in daylight</b>."],["12:30","☕","","Last coffee."],["19:30","💊","","Optional melatonin 0.5 mg; dim lights. No driving after it."],["21:30","😴","key","Bed."]] },
+        { date: "Mon 8 Feb", title: "Meeting at 10:00", tz: "Dhaka", kind: "target", tmin: 4.5,
+          segs: [["sleep",0,6.25],["light",6.75,8.5],["avoid",21,23],["sleep",23,24]], marks: [[7.5,"☀️"],[10,"✅"]],
+          agenda: [["06:15","⏰","","Wake."],["06:45","☀️","key","<b>Daylight</b> until about 08:30."],["08:30","☕","","Coffee and breakfast."],["10:00","✅","key","Meeting, 5½ h past your sleepiest point."],["23:00","😴","","Bed. From here, your normal schedule on Dhaka time."]] }
       ] },
     { tag: "Least effort", name: "Minimal", blurb: "No change at home. Works only if you avoid light until 09:30 on arrival.",
       meta: [["Pre-shift", "none"], ["Effort", "low"], ["Monday Tmin", "07:30"]],
