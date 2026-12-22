@@ -10,6 +10,13 @@ strategies to choose from.
 Most advice says "get morning sun when you land". After a long eastward flight that can push your body
 clock the *wrong* way. The skill works out which side of your body-temperature minimum you are on.
 
+<p>
+  <img src="docs/images/overview.png" width="49%" alt="Example plan for Prague to Dhaka: when to seek and avoid light, and two strategies to choose from">
+  <img src="docs/images/days.png" width="49%" alt="Two days of the plan, with bars for sleep, light and darkness and a timed list of what to do">
+</p>
+
+*Example: Prague to Dhaka, with a meeting two days after landing. The trip is made up.*
+
 ## Install
 
 **Claude app or claude.ai**: download `jet-lag-planner.skill` from the
@@ -29,11 +36,12 @@ Or copy `skills/jet-lag-planner` into `~/.claude/skills/`.
 
 Just describe the trip:
 
-> I fly from New York to Paris on Tuesday at 19:00, landing 08:30 on Wednesday. I give a talk on Friday
-> at 9. I normally wake at 7:30 without an alarm. Help me be sharp for it.
+> I'm flying from Prague to Dhaka via Istanbul, leaving Friday 5 February at 15:00 and landing Saturday
+> at 09:00. I have an important meeting on Monday at 10:00. I normally wake at 7:30 without an alarm and
+> go to bed at 23:30. Make me a plan.
 
-Open [`plan-template.html`](skills/jet-lag-planner/assets/plan-template.html) in a browser to see the
-plan for that example.
+The images above come from [the plan this produced](docs/example-prague-dhaka.html). To try it, download
+the file and open it in a browser.
 
 ## Limits
 
