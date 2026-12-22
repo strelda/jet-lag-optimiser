@@ -1,0 +1,12 @@
+{
+  "name": "jet-lag-planner",
+  "description": "Marketplace for the jet-lag-planner skill",
+  "owner": { "name": "strelda" },
+  "plugins": [
+    {
+      "name": "jet-lag-planner",
+      "source": "./",
+      "description": "Personalised, science-grounded jet-lag plans for travel across time zones."
+    }
+  ]
+}

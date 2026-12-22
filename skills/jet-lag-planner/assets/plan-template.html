@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jet-lag plan</title>
+<style>
+  :root{--night:#0c1124;--night2:#121a33;--panel:#161f3c;--ink:#eaeef9;--muted:#909abc;--hair:#283357;--sun:#f5b342;--dark:#5b5478;--sleep:#3960a8;--sleep-d:#243a66;--mel:#5fce9a;--warn:#ef6e6e;--check:#7fd1e8}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1a2350 0,transparent 60%),var(--night);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:26px 18px 70px}
+  .eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(30px,8vw,50px);line-height:1.02;margin:.32em 0 .18em}
+  h1 em{font-style:italic;color:var(--sun)}
+  .route{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .route b{color:var(--sun)}.pill{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid var(--hair);color:var(--muted)}
+  .sub{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:62ch}.sub b{color:var(--ink)}
+  .prc{margin:26px 0 8px;background:linear-gradient(180deg,var(--panel),#131b38);border:1px solid var(--hair);border-radius:16px;padding:18px 16px 12px}
+  .prc h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:18px;margin:0 0 2px}.prc p{margin:0 0 10px;font-size:13px;color:var(--muted)}.prc svg{width:100%;height:auto;display:block}
+  .prc-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin-top:6px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}.prc-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+  h3.sec{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:22px;margin:38px 0 4px}.sec-note{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .assume{background:var(--night2);border:1px dashed var(--hair);border-radius:12px;padding:13px 15px;font-size:13px;color:var(--muted)}.assume b{color:var(--ink)}
+  .opts{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:640px){.opts{grid-template-columns:1fr 1fr 1fr}}
+  .opt{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:15px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+  .opt:hover{transform:translateY(-2px)}.opt:focus-visible{outline:2px solid var(--check);outline-offset:2px}
+  .opt.active{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun) inset,0 10px 30px -18px var(--sun)}
+  .opt .tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .opt.active .tag{color:var(--sun)}.opt .tag .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}.opt.active .tag .dot{background:var(--sun);border-color:var(--sun)}
+  .opt h4{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:18px;margin:4px 0 7px}.opt p{margin:0 0 9px;font-size:12.5px;color:#c3cae0}
+  .opt .meta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);border-top:1px solid var(--hair);padding-top:9px}.opt .meta span{display:block;margin:2px 0}.opt .meta b{color:var(--ink)}
+  .nowshowing{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted);margin:18px 0 2px}.nowshowing b{color:var(--sun)}
+  .day{background:linear-gradient(180deg,var(--panel),#131a36);border:1px solid var(--hair);border-radius:16px;padding:16px 16px 6px;margin:14px 0}
+  .day.travel{border-color:#35508c}.day.target{border-color:var(--mel);box-shadow:0 0 0 1px var(--mel) inset}
+  .day-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .day-date{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;color:var(--sun);text-transform:uppercase}.day.travel .day-date{color:var(--check)}.day.target .day-date{color:var(--mel)}
+  .day-title{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:18px;margin:2px 0 0}.day-tz{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted)}
+  .track-wrap{margin:14px 0 4px}.marklane{position:relative;height:20px}.marklane .m{position:absolute;transform:translateX(-50%);font-size:13px;top:2px}
+  .track{position:relative;height:30px;border-radius:7px;overflow:hidden;background:repeating-linear-gradient(90deg,#1d2748 0 1px,transparent 1px 25%);border:1px solid var(--hair)}
+  .seg{position:absolute;top:0;bottom:0}.seg.sleep{background:linear-gradient(180deg,var(--sleep),var(--sleep-d))}.seg.light{background:linear-gradient(180deg,var(--sun),#d6952f);opacity:.92}.seg.avoid{background:repeating-linear-gradient(45deg,var(--dark) 0 5px,#473f63 5px 10px)}
+  .tmin{position:absolute;top:-2px;font-size:11px;color:#ffd27a;transform:translateX(-50%);font-family:ui-monospace,Menlo,Consolas,monospace}
+  .axis{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;color:var(--muted);margin-top:5px}
+  .agenda{list-style:none;margin:12px 0 6px;padding:0}.agenda li{display:flex;gap:11px;padding:7px 0;border-top:1px solid #1f2a4d;font-size:13.5px}.agenda li:first-child{border-top:0}
+  .agenda .t{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted);flex:0 0 88px}.agenda .ic{flex:0 0 20px;text-align:center}.agenda .x{color:#cfd6ea}.agenda .x b{color:#fff}.agenda li.key .x b{color:var(--sun)}.agenda li.warn .x{color:#ffb3b3}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;background:var(--night2);border:1px solid var(--hair);border-radius:12px;padding:14px 15px;font-size:12.5px;color:#c3cae0}@media(min-width:560px){.legend{grid-template-columns:1fr 1fr 1fr}}.legend div{display:flex;align-items:center;gap:8px}.legend i{width:13px;height:13px;border-radius:3px;flex:0 0 13px}
+  footer{margin-top:34px;border-top:1px solid var(--hair);padding-top:16px;font-size:12px;color:var(--muted)}footer a{color:var(--check)}
+  .assume{margin-top:14px}.warnbox{border-color:var(--warn)}
+  @media(max-width:480px){.agenda .t{flex-basis:74px}}
+  [hidden]{display:none!important}
+  @media print{body{background:#fff}.opts,.sec-note{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.day{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Personal body-clock plan</div>
+  <h1 id="title"></h1>
+  <div class="route" id="route"></div>
+  <p class="sub" id="summary"></p>
+
+  <div class="prc">
+    <h2>The rule behind every time below</h2>
+    <p id="prcText"></p>
+    <svg viewBox="0 0 600 170" role="img" aria-label="Light before Tmin delays the clock; light after Tmin advances it">
+      <line x1="20" y1="95" x2="580" y2="95" stroke="#2b3760"/>
+      <path id="before" d="M20,95 C90,95 120,150 175,150 C235,150 270,96 300,95" fill="none" stroke-width="3"/>
+      <path id="after" d="M300,95 C330,94 365,40 425,40 C485,40 515,95 580,95" fill="none" stroke-width="3"/>
+      <line x1="300" y1="28" x2="300" y2="162" stroke="#ffd27a" stroke-dasharray="3 3"/>
+      <text x="300" y="20" fill="#ffd27a" font-size="13" text-anchor="middle">Tmin ▼</text>
+      <text id="beforeText" x="160" y="82" font-size="13" text-anchor="middle"></text>
+      <text id="afterText" x="440" y="115" font-size="13" text-anchor="middle"></text>
+    </svg>
+  </div>
+
+  <div class="assume"><b>Assumptions:</b> <span id="assumptions"></span></div>
+  <div class="assume"><b>What to expect:</b> <span id="expectation"></span></div>
+
+  <div id="chooser">
+    <h3 class="sec">Choose your strategy</h3>
+    <p class="sec-note">Select one to see its schedule.</p>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="nowshowing">Showing: <b id="nowName"></b></div>
+  <div id="timeline"></div>
+
+  <div class="legend">
+    <div><i style="background:var(--sleep)"></i>Sleep</div><div><i style="background:var(--sun)"></i>Seek light</div><div><i style="background:#5b5478"></i>Avoid light</div>
+    <div>▼ Tmin (sleepiest point)</div><div id="melKey">💊 Melatonin</div><div>☕ Caffeine</div><div>💤 Nap</div><div>🍽️ Meal</div><div>✈️ Flight</div>
+  </div>
+  <footer id="footer"></footer>
+</div>
+
+<script>
+/* EDIT ONLY THIS OBJECT; replace every value.
+   Text fields accept simple HTML such as <b>. Hours are decimal local time (14.5 = 14:30).
+
+   direction   "advance" or "delay"; sets the labels of the light diagram
+   strategies  1 to 3; the chooser hides itself when there is only one
+     tag, name, blurb   card text
+     meta               up to 3 [label, value] pairs
+     days
+       date, title, tz  tz names the clock used for ALL times that day
+       kind             "" | "travel" | "target" (colours the border)
+       tmin             hour of Tmin on that clock, or null if none falls on that date
+       segs             [type, start, end], type "sleep" | "light" | "avoid";
+                        an end below the start wraps past midnight ON THE SAME STRIP, so
+                        [sleep,23,7] draws 00-07 and 23-24
+       marks            [hour, emoji] shown above the strip
+       (overnight flight: split its sleep over the two days, each on its own clock; or
+        give it its own "On board" day on the destination clock if that is clearer)
+       agenda           [time, emoji, style, text], style "" | "key" | "warn"            */
+const PLAN = {
+  title: "Pull your clock <em>earlier</em> before Paris.",
+  route: { from: "New York", fromTz: "UTC−4", to: "Paris", toTz: "UTC+2", note: "6 h ahead" },
+  direction: "advance",
+  summary: "Fly Tuesday evening, land Wednesday 08:30, <b>talk on Friday at 09:00</b>. Your clock needs to move 6 h earlier, at roughly 1 h a day. The aim is to have your sleepiest point behind you when the alarm rings on Friday.",
+  tminText: "about 04:30 at home, which is 10:30 in Paris",
+  assumptions: "Unforced sleep 23:30–07:30, so Tmin ≈ 04:30. Two coffees a day. No medicines or conditions that rule out melatonin, which is optional throughout.",
+  expectation: "With the balanced plan, about 4 of the 6 hours are done by Friday: awake and functional for the talk, sleepy earlier than usual that evening. Full adjustment around Sunday.",
+  footer: "Fictional example. Educational estimate, not medical advice; ask a clinician or pharmacist about melatonin and prescription medicines. Main source: Eastman &amp; Burgess, <i>Sleep Med Clin</i> 2009;4(2):241–255.",
+  strategies: [
+    { tag: "Recommended", name: "Balanced", blurb: "Two easy days of earlier nights, then sleep on the plane.",
+      meta: [["Pre-shift", "2 days"], ["Effort", "moderate"], ["Friday Tmin", "06:30"]],
+      days: [
+        { date: "Sun 11 Apr", title: "Start: one hour earlier tonight", tz: "New York", kind: "", tmin: 4.5,
+          segs: [["sleep",0,7.5],["light",7.5,9],["avoid",20.5,22.5],["sleep",22.5,24]],
+          marks: [[8,"☀️"],[18.5,"💊"]],
+          agenda: [["07:30","☀️","key","<b>Wake, then go outside</b> for 30–60 min."],["18:30","💊","","Optional melatonin 0.5 mg. Do not nap or drive after it."],["20:30","🌑","","Dim the lights and screens."],["22:30","😴","key","Bed."]] },
+        { date: "Mon 12 Apr", title: "Another hour earlier", tz: "New York", kind: "", tmin: 3.5,
+          segs: [["sleep",0,6.5],["light",6.5,8.5],["avoid",19.5,21.5],["sleep",21.5,24]],
+          marks: [[7,"☀️"],[13,"☕"],[17.5,"💊"]],
+          agenda: [["06:30","☀️","key","<b>Wake, bright light</b> for 30–60 min."],["13:00","☕","","Last coffee."],["17:30","💊","","Optional melatonin 0.5 mg."],["19:30","🌑","","Dim lights."],["21:30","😴","key","Bed. Pack earlier in the day."]] },
+        { date: "Tue 13 Apr", title: "Fly, and sleep early", tz: "New York", kind: "travel", tmin: 2.5,
+          segs: [["sleep",0,5.5],["light",5.75,8],["avoid",19,20.5],["sleep",20.5,24]],
+          marks: [[6.5,"☀️"],[12,"☕"],[17.5,"🍽️"],[19,"✈️"]],
+          agenda: [["05:30","☀️","key","Wake, then bright light as soon as it is available."],["12:00","☕","","Last coffee."],["17:30","🍽️","","Dinner <b>before</b> boarding."],["19:00","✈️","","Depart. Set your watch to Paris (01:00). No alcohol."],["20:30","😴","key","<b>Mask and earplugs, sleep.</b> Skip the meal service."]] },
+        { date: "Wed 14 Apr", title: "Land; wait for the light", tz: "Paris", kind: "travel", tmin: 8.5,
+          segs: [["sleep",2.5,7.25],["avoid",7.25,9.5],["light",9.5,12.5],["sleep",22.5,24]],
+          marks: [[8.5,"✈️"],[10.5,"☀️"],[13.5,"💤"],[22,"💊"]],
+          agenda: [["07:15","🌑","","Breakfast on board; shade down."],["08:30","🌑","key","Land. <b>Dark glasses</b> until about 09:30."],["09:30","☀️","key","<b>Long walk outside</b>, until lunch."],["13:30","💤","","Nap of up to 30 min if needed. No coffee after this."],["22:00","💊","","Optional melatonin 0.5 mg."],["22:30","😴","key","Bed. Do not give in before 21:30."]] },
+        { date: "Thu 15 Apr", title: "Lock it in", tz: "Paris", kind: "", tmin: 7.5,
+          segs: [["sleep",0,7.5],["light",8,11],["avoid",20.5,22.5],["sleep",22.5,24]],
+          marks: [[9,"☀️"],[13,"☕"],[21.5,"💊"]],
+          agenda: [["07:30","⏰","","Wake; keep the room dim until 08:00."],["08:00","☀️","key","<b>Breakfast outside</b>, daylight through the morning."],["13:00","☕","","Last coffee."],["21:30","💊","","Optional melatonin 0.5 mg."],["22:30","😴","key","Bed."]] },
+        { date: "Fri 16 Apr", title: "Talk at 09:00", tz: "Paris", kind: "target", tmin: 6.5,
+          segs: [["sleep",0,7],["light",7.25,8.75],["sleep",22.5,24]],
+          marks: [[7.75,"☀️"],[9,"✅"]],
+          agenda: [["07:00","☀️","key","Wake, then <b>walk outside</b>."],["08:00","☕","","Coffee and breakfast."],["09:00","✅","key","Talk, 2½ h past your sleepiest point."]] }
+      ] },
+    { tag: "Best alignment", name: "Maximum", blurb: "Three pre-shift days with early evenings. More disruption at home.",
+      meta: [["Pre-shift", "3 days"], ["Effort", "high"], ["Friday Tmin", "05:30"]],
+      days: [
+        { date: "Sat 10 Apr", title: "Start: one hour earlier", tz: "New York", kind: "", tmin: 4.5,
+          segs: [["sleep",0,7.5],["light",7.5,9],["avoid",20.5,22.5],["sleep",22.5,24]], marks: [[8,"☀️"],[18.5,"💊"]],
+          agenda: [["07:30","☀️","key","Wake, bright light."],["18:30","💊","","Optional melatonin 0.5 mg."],["22:30","😴","key","Bed."]] },
+        { date: "Sun 11 Apr", title: "Two hours earlier", tz: "New York", kind: "", tmin: 3.5,
+          segs: [["sleep",0,6.5],["light",6.5,8.5],["avoid",19.5,21.5],["sleep",21.5,24]], marks: [[7,"☀️"],[17.5,"💊"]],
+          agenda: [["06:30","☀️","key","Wake, bright light."],["17:30","💊","","Optional melatonin 0.5 mg."],["21:30","😴","key","Bed."]] },
+        { date: "Mon 12 Apr", title: "Three hours earlier", tz: "New York", kind: "", tmin: 2.5,
+          segs: [["sleep",0,5.5],["light",5.75,8],["avoid",18.5,20.5],["sleep",20.5,24]], marks: [[6.5,"☀️"],[12,"☕"],[16.5,"💊"]],
+          agenda: [["05:30","☀️","key","Wake; light box or bright indoor light until sunrise."],["12:00","☕","","Last coffee."],["16:30","💊","","Optional melatonin 0.5 mg."],["20:30","😴","key","Bed."]] },
+        { date: "Tue 13 Apr", title: "Fly, and sleep at once", tz: "New York", kind: "travel", tmin: 1.5,
+          segs: [["sleep",0,4.5],["light",4.75,7.5],["avoid",19,20],["sleep",20,24]], marks: [[6,"☀️"],[11.5,"☕"],[17.5,"🍽️"],[19,"✈️"]],
+          agenda: [["04:30","☀️","key","Wake; light box, then daylight."],["11:30","☕","","Last coffee."],["17:30","🍽️","","Dinner before boarding."],["20:00","😴","key","Sleep soon after take-off."]] },
+        { date: "Wed 14 Apr", title: "Land; light straight away", tz: "Paris", kind: "travel", tmin: 7.5,
+          segs: [["sleep",2,7],["avoid",7,8],["light",8.5,11.5],["sleep",22,24]], marks: [[9.5,"☀️"],[13.5,"💤"],[21.5,"💊"]],
+          agenda: [["08:30","☀️","key","Land. You are already past Tmin: <b>go outside</b>."],["13:30","💤","","Nap of up to 30 min if needed."],["21:30","💊","","Optional melatonin 0.5 mg."],["22:00","😴","key","Bed."]] },
+        { date: "Thu 15 Apr", title: "Nearly there", tz: "Paris", kind: "", tmin: 6.5,
+          segs: [["sleep",0,7],["light",7.25,10],["avoid",20,22],["sleep",22,24]], marks: [[8,"☀️"],[13,"☕"],[20.5,"💊"]],
+          agenda: [["07:00","☀️","key","Wake, daylight."],["13:00","☕","","Last coffee."],["20:30","💊","","Optional melatonin 0.5 mg."],["22:00","😴","key","Bed."]] },
+        { date: "Fri 16 Apr", title: "Talk at 09:00", tz: "Paris", kind: "target", tmin: 5.5,
+          segs: [["sleep",0,6.75],["light",7,8.75],["sleep",22.5,24]], marks: [[7.75,"☀️"],[9,"✅"]],
+          agenda: [["06:45","☀️","key","Wake, walk outside."],["09:00","✅","key","Talk, 3½ h past your sleepiest point."]] }
+      ] },
+    { tag: "Least effort", name: "Minimal", blurb: "No change at home. Everything depends on avoiding light until 10:30 on arrival.",
+      meta: [["Pre-shift", "none"], ["Effort", "low"], ["Friday Tmin", "08:30"]],
+      days: [
+        { date: "Tue 13 Apr", title: "Fly", tz: "New York", kind: "travel", tmin: 4.5,
+          segs: [["sleep",0,7.5],["avoid",20,21.5],["sleep",21.5,24]], marks: [[13,"☕"],[17.5,"🍽️"],[19,"✈️"]],
+          agenda: [["13:00","☕","","Last coffee."],["17:30","🍽️","","Dinner before boarding."],["21:30","😴","key","Sleep if you can; it is early for your body."]] },
+        { date: "Wed 14 Apr", title: "Land, stay dark until 10:30", tz: "Paris", kind: "travel", tmin: 10.5,
+          segs: [["sleep",3.5,7.5],["avoid",7.5,10.5],["light",10.75,14],["sleep",23,24]], marks: [[8.5,"✈️"],[12,"☀️"],[14.5,"💤"],[23,"💊"]],
+          agenda: [["08:30","⚠️","warn","Morning sun now would push your clock the wrong way. <b>Dark glasses, stay indoors.</b>"],["10:45","☀️","key","<b>Now go outside</b> until 14:00."],["14:30","💤","","Nap of up to 30 min."],["23:00","😴","key","Bed. Optional melatonin 0.5 mg just before."]] },
+        { date: "Thu 15 Apr", title: "Light from mid-morning", tz: "Paris", kind: "", tmin: 9.5,
+          segs: [["sleep",0,8.5],["avoid",8.5,9.5],["light",9.75,12.5],["avoid",21,23],["sleep",23,24]], marks: [[11,"☀️"],[13,"☕"],[23,"💊"]],
+          agenda: [["08:30","🌑","","Wake; keep it dim until 09:30."],["09:45","☀️","key","Outside until lunch."],["13:00","☕","","Last coffee."],["23:00","😴","key","Bed. Optional melatonin 0.5 mg just before."]] },
+        { date: "Fri 16 Apr", title: "Talk at 09:00", tz: "Paris", kind: "target", tmin: 8.5,
+          segs: [["sleep",0,7.5],["avoid",7.5,8.5],["light",10.5,12]], marks: [[8,"☕"],[9,"✅"]],
+          agenda: [["07:30","⏰","","Wake."],["08:00","☕","","Coffee will help a lot today."],["09:00","⚠️","warn","Talk, only half an hour past your sleepiest point."]] }
+      ] }
+  ]
+};
+
+/* ---- Rendering: no edits needed below ---- */
+const $ = id => document.getElementById(id), pct = h => (h / 24 * 100) + "%";
+let current = 0;
+function fill() {
+  const adv = PLAN.direction === "advance", r = PLAN.route;
+  const seek = "#f5b342", avoid = "#a79fce";
+  $("title").innerHTML = PLAN.title;
+  document.title = $("title").textContent;
+  $("route").innerHTML = `<span><b>${r.from}</b> ${r.fromTz}</span><span>→</span><span><b>${r.to}</b> ${r.toTz}</span><span class="pill">${r.note}</span>`;
+  for (const k of ["summary", "assumptions", "expectation", "footer"]) $(k).innerHTML = PLAN[k];
+  $("prcText").innerHTML = `Tmin is your sleepiest point: <b>${PLAN.tminText}</b>. Light before it moves your clock later; light after it moves your clock earlier. You want <b>${adv ? "earlier" : "later"}</b>.`;
+  $("before").setAttribute("stroke", adv ? avoid : seek);
+  $("after").setAttribute("stroke", adv ? seek : avoid);
+  $("beforeText").textContent = (adv ? "AVOID" : "SEEK") + " light: clock later";
+  $("beforeText").setAttribute("fill", adv ? avoid : seek);
+  $("afterText").textContent = (adv ? "SEEK" : "AVOID") + " light: clock earlier";
+  $("afterText").setAttribute("fill", adv ? seek : avoid);
+  $("melKey").hidden = !JSON.stringify(PLAN.strategies).includes("💊");
+  $("chooser").hidden = PLAN.strategies.length < 2;
+}
+function segHtml([type, a, b]) {
+  if (b < a) return segHtml([type, 0, b]) + segHtml([type, a, 24]);
+  return `<span class="seg ${type}" style="left:${pct(a)};width:${pct(b - a)}"></span>`;
+}
+function render() {
+  $("opts").innerHTML = PLAN.strategies.map((s, i) =>
+    `<button class="opt${i === current ? " active" : ""}" aria-pressed="${i === current}" data-i="${i}"><div class="tag"><span>${s.tag}</span><span class="dot"></span></div><h4>${s.name}</h4><p>${s.blurb}</p><div class="meta">${s.meta.map(m => `<span>${m[0]}: <b>${m[1]}</b></span>`).join("")}</div></button>`).join("");
+  const s = PLAN.strategies[current];
+  $("nowName").textContent = s.name;
+  $("timeline").innerHTML = s.days.map(d =>
+    `<div class="day ${d.kind}"><div class="day-head"><div><div class="day-date">${d.date}</div><div class="day-title">${d.title}</div></div><div class="day-tz">${d.tz} time</div></div>
+    <div class="track-wrap"><div class="marklane">${d.marks.map(m => `<span class="m" style="left:${pct(m[0])}">${m[1]}</span>`).join("")}${d.tmin == null ? "" : `<span class="tmin" style="left:${pct(d.tmin)}">▼</span>`}</div>
+    <div class="track">${d.segs.map(segHtml).join("")}</div><div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+    <ul class="agenda">${d.agenda.map(a => `<li class="${a[2]}"><span class="t">${a[0]}</span><span class="ic">${a[1]}</span><span class="x">${a[3]}</span></li>`).join("")}</ul></div>`).join("");
+}
+$("opts").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b) { current = +b.dataset.i; render(); $("opts").children[current].focus(); }
+});
+fill(); render();
+</script>
+</body>
+</html>
